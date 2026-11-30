@@ -5,5 +5,5 @@ echo " $a divisible by 5 and 3";
 }
 else{
 
-echo " $a divisible by 5 and 3";
+echo " $a not divisible by 5 and 3";
 }
