@@ -16,20 +16,20 @@
 
  <tr>
   <td>Below 100</td>
-  <td>Rs. 200</td>
+  <td>Rs. 1.5/unit</td>
  </tr>
    <tr>
-        <td>100 - 149</td>
-   <td>200 + Units above 100 * 0.50</td>
+        <td>101 - 200</td>
+   <td>first100*1.5+bunit*2.5</td>
  </tr>
 
  <tr>
  <td>150 - 200</td>
- <td>200 + 50 * 0.50 + Units above 150 * 0.75</td> </tr>
+ <td>200 + 50 * 0.50 + bunit * 0.75</td> </tr>
 
 <tr>
  <td>Above 200</td>
-  <td>200 + 50 * 0.50 + 50 * 0.75 + Units above 200 * 1.00</td>
+  <td>200 + 50 * 0.50 + 50 * 0.75 + bunits  * 1.00</td>
  </tr>
 </table>
 
@@ -46,36 +46,34 @@ Units: <input type="number" name="units"><br><br>
 <?php
 if($_SERVER['REQUEST_METHOD']=='POST')
 {
-    $name = $_POST['name'];
-    $units = (int)$_POST['units'];
+$name = $_POST['name'];
+$units = (int)$_POST['units'];
+ echo "<br>Name: ".$name;
+if($units <=100)
+{
+ $bill = $units*1.50;
+}
 
-    echo "<br>Name: ".$name;
+elseif($units <=200)
+ {
+   $bill = 100*1.5 + ($units - 100) * 2.5;
+  }
 
-    if($units < 100)
-    {
-        $bill = 200;
+  elseif($units <= 300)
+  {
+   $bill = 100*1.5 + 100*2.5 + 
+($units - 200) * 4;
+  }
+
+else
+  {
+$bill =  100*1.5+ 100 * 2.50 + 
+                100 * 4 + 
+                ($units - 300) * 5.00;
     }
 
-    elseif($units < 150)
-    {
-        $bill = 200 + ($units - 100) * 0.50;
-    }
-
-    elseif($units <= 200)
-    {
-        $bill = 200 + 50 * 0.50 + 
-                ($units - 150) * 0.75;
-    }
-
-    else
-    {
-        $bill = 200 + 50 * 0.50 + 
-                50 * 0.75 + 
-                ($units - 200) * 1.00;
-    }
-
-    echo "<br>Units: ".$units;
-    echo "<br>Electricity Bill: Rs. ".$bill;
+ echo "<br>Units: ".$units;
+ echo "<br>Electricity Bill: Rs. ".$bill;
 }
 
 ?>
